@@ -1,0 +1,567 @@
+
+/* =========================================
+   QUIZ ΠΑΘΟΛΟΓΙΑΣ - MODERN / MINIMAL
+   Responsive design για κινητά και desktop
+========================================= */
+
+/* 1. Βασικές ρυθμίσεις */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #1e3a5f;
+    --primary-dark: #142b48;
+    --primary-light: #eaf2fb;
+    --accent: #3b82f6;
+
+    --background: #f5f7fb;
+    --surface: #ffffff;
+
+    --text: #1e293b;
+    --text-muted: #64748b;
+
+    --border: #e2e8f0;
+
+    --success: #15803d;
+    --success-bg: #dcfce7;
+
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Κεφαλίδα */
+
+.header {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 32px 20px;
+}
+
+.header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 1rem;
+}
+
+/* 3. Κεντρικό περιεχόμενο */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.screen {
+    background: var(--surface);
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.25s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen h2 {
+    color: var(--primary);
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.screen p {
+    color: var(--text-muted);
+}
+
+/* 4. Αρχική οθόνη */
+
+#home-screen {
+    text-align: center;
+}
+
+#home-screen h2 {
+    margin-bottom: 10px;
+}
+
+#home-screen > p {
+    margin-bottom: 28px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* 5. Γενική εμφάνιση κουμπιών */
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    background: var(--primary);
+    color: white;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+    min-height: 48px;
+}
+
+button:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(30, 58, 95, 0.15);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.menu-buttons button {
+    width: 100%;
+    padding: 17px 20px;
+    font-size: 1.05rem;
+}
+
+/* Δευτερεύοντα κουμπιά */
+
+.secondary-btn {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #d5e4f5;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #dbeafe;
+}
+
+/* Ακύρωση Quiz */
+
+#cancel-quiz-btn {
+    display: block;
+    margin: 0 0 18px auto;
+    background: white;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+    padding: 9px 16px;
+    min-height: 40px;
+    font-size: 0.9rem;
+}
+
+#cancel-quiz-btn:hover {
+    background: var(--danger-bg);
+}
+
+/* 6. Οθόνη κατηγοριών */
+
+#category-screen h2 {
+    text-align: center;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.categories button {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    text-align: left;
+    padding: 15px;
+    min-height: 65px;
+    line-height: 1.4;
+}
+
+.categories button:hover {
+    background: var(--primary-light);
+    border-color: #93c5fd;
+}
+
+/* 7. Πληροφορίες Quiz */
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+#score {
+    color: var(--primary);
+}
+
+/* 8. Progress bar */
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* 9. Ερώτηση */
+
+#question-text {
+    color: var(--text);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.65;
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+}
+
+/* 10. Απαντήσεις */
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-btn {
+    width: 100%;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    text-align: left;
+    padding: 16px 18px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.55;
+    min-height: 58px;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: #93c5fd;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Σωστή απάντηση */
+
+.answer-btn.correct {
+    background: var(--success-bg);
+    color: #166534;
+    border: 2px solid #22c55e;
+    font-weight: 650;
+}
+
+/* Λάθος απάντηση */
+
+.answer-btn.incorrect {
+    background: var(--danger-bg);
+    color: #991b1b;
+    border: 2px solid #ef4444;
+}
+
+/* 11. Feedback */
+
+.feedback {
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.correct-text {
+    color: var(--success);
+}
+
+.incorrect-text {
+    color: var(--danger);
+}
+
+/* 12. Επόμενη ερώτηση */
+
+#next-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    font-size: 1.05rem;
+}
+
+/* 13. Αποτελέσματα */
+
+#results-screen {
+    text-align: center;
+}
+
+#results-screen h2 {
+    margin-bottom: 25px;
+}
+
+#final-score {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#final-percentage {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 15px 0 25px;
+}
+
+#restart-btn {
+    width: 100%;
+    max-width: 350px;
+}
+
+/* 14. Footer */
+
+footer {
+    text-align: center;
+    padding: 22px 15px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* 15. Προσβασιμότητα */
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* 16. Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .header {
+        padding: 26px 16px;
+    }
+
+    .container {
+        margin: 22px auto;
+        padding: 0 16px;
+    }
+
+    .screen {
+        padding: 26px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+
+    .header {
+        padding: 22px 15px;
+    }
+
+    .header h1 {
+        font-size: 1.65rem;
+    }
+
+    .header p {
+        font-size: 0.9rem;
+    }
+
+    .container {
+        margin: 14px auto;
+        padding: 0 12px;
+    }
+
+    .screen {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .screen h2 {
+        font-size: 1.3rem;
+    }
+
+    .menu-buttons {
+        gap: 12px;
+    }
+
+    .menu-buttons button {
+        min-height: 55px;
+        font-size: 1rem;
+    }
+
+    .categories {
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .categories button {
+        min-height: 58px;
+        padding: 13px;
+        font-size: 0.95rem;
+    }
+
+    .quiz-info {
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+
+    #cancel-quiz-btn {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        min-height: 38px;
+    }
+
+    .progress-bar {
+        height: 8px;
+        margin-bottom: 22px;
+    }
+
+    #question-text {
+        font-size: 1.12rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .answers {
+        gap: 10px;
+    }
+
+    .answer-btn {
+        font-size: 0.95rem;
+        padding: 14px;
+        min-height: 56px;
+        border-radius: 9px;
+    }
+
+    .feedback {
+        font-size: 0.95rem;
+    }
+
+    #next-btn {
+        min-height: 54px;
+    }
+
+    #final-percentage {
+        font-size: 2.4rem;
+    }
+
+    footer {
+        padding: 18px 10px;
+    }
+}
+
+/* 17. Μικρές οθόνες */
+
+@media (max-width: 350px) {
+    .screen {
+        padding: 16px 12px;
+    }
+
+    .quiz-info {
+        font-size: 0.78rem;
+    }
+
+    #question-text {
+        font-size: 1.05rem;
+    }
+
+    .answer-btn {
+        font-size: 0.9rem;
+        padding: 12px;
+    }
+}
+
+/* 18. Σεβασμός στις ρυθμίσεις μειωμένης κίνησης */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

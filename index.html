@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Παθολογίας</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Quiz Παθολογίας</h1>
+        <p>Εξασκήσου στις ερωτήσεις της Παθολογίας</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Αρχική οθόνη -->
+        <section id="home-screen" class="screen">
+            <h2>Καλώς ήρθες!</h2>
+            <p>Επίλεξε πώς θέλεις να ξεκινήσεις.</p>
+
+            <div class="menu-buttons">
+                <button id="all-questions-btn">
+                    Όλες οι ερωτήσεις
+                </button>
+
+                <button id="category-btn">
+                    Επιλογή κατηγορίας
+                </button>
+
+                <button id="random-btn">
+                    50 τυχαίες ερωτήσεις
+                </button>
+            </div>
+        </section>
+
+        <!-- Επιλογή κατηγορίας -->
+        <section id="category-screen" class="screen hidden">
+            <h2>Επίλεξε κατηγορία</h2>
+
+            <div id="categories-container" class="categories">
+                <!-- Οι κατηγορίες θα δημιουργηθούν από JavaScript -->
+            </div>
+
+            <button id="back-home-btn" class="secondary-btn">
+                Επιστροφή
+            </button>
+        </section>
+
+        <!-- Οθόνη Quiz -->
+        <section id="quiz-screen" class="screen hidden">
+
+            <div class="quiz-info">
+                <span id="question-counter">Ερώτηση 1 / 50</span>
+                <span id="score">Σκορ: 0</span>
+            </div>
+
+            <button id="cancel-quiz-btn" class="secondary-btn">
+                Ακύρωση Quiz
+            </button>
+
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+
+            <h2 id="question-text">Εδώ θα εμφανίζεται η ερώτηση</h2>
+
+            <div id="answers-container" class="answers">
+                <!-- Οι απαντήσεις θα δημιουργηθούν από JavaScript -->
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <button id="next-btn" class="hidden">
+                Επόμενη ερώτηση
+            </button>
+
+        </section>
+
+        <!-- Αποτελέσματα -->
+        <section id="results-screen" class="screen hidden">
+            <h2>Ολοκλήρωσες το Quiz!</h2>
+
+            <p id="final-score"></p>
+            <p id="final-percentage"></p>
+
+            <button id="restart-btn">
+                Νέο Quiz
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Quiz Παθολογίας</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
